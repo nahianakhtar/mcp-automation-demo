@@ -1,5 +1,7 @@
 # recon-mcp
 
+**Author:** **NAHIAN AKHTAR** · Senior AI Systems & QA Automation Engineer (New York, NY) · [nahianakhtar.github.io](https://nahianakhtar.github.io/)
+
 Offline invoice and expense reconciliation CLI (`recon`) and MCP stdio server (`mcp==2.3.0`, `MCPServer`) with exact `Decimal` matching, strict read/write guardrails, and append-only JSONL audit logging.
 
 ## Key Capabilities & Guardrails
