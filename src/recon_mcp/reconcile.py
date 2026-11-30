@@ -25,10 +25,10 @@ def reconcile(
     """Reconcile invoices against expenses deterministically.
 
     Matching order:
-    1. Exact non-empty reference, same currency, and |delta_amount| <= tolerance.
-    2. Casefolded counterparty, same currency, |delta_amount| <= tolerance, and |delta_date| <= window_days.
+    1. Exact non-empty reference, same currency, and |d_amount| <= tolerance.
+    2. Casefolded counterparty, same currency, |d_amount| <= tolerance, and |d_date| <= window_days.
 
-    Ties are broken by smallest delta_amount, then smallest delta_date, then invoice id, then expense id.
+    Ties are broken by smallest d_amount, then smallest d_date, then invoice id, then expense id.
     Each record matches at most once.
     """
     tol = quantize_amount(tolerance)
