@@ -166,7 +166,7 @@ def test_reconcile_date_window_boundaries(
 
 
 def test_reconcile_deterministic_tie_breaks_and_input_order_invariance() -> None:
-    # 1. Smallest Δamount wins over smaller Δdate and earlier ID.
+    # 1. Smallest delta_amount wins over smaller delta_date and earlier ID.
     inv = _rec("INV-1", "2026-01-10", "Acme", "100.00")
     exp_closer_date = _rec("EXP-A", "2026-01-10", "Acme", "100.05")
     exp_closer_amt = _rec("EXP-B", "2026-01-12", "Acme", "100.01")
@@ -174,14 +174,14 @@ def test_reconcile_deterministic_tie_breaks_and_input_order_invariance() -> None
     assert r1.matched[0].expense_id == "EXP-B"
     assert r1.matched[0].amount_delta == Decimal("0.01")
 
-    # 2. Equal Δamount -> smallest Δdate wins over earlier ID.
+    # 2. Equal delta_amount -> smallest delta_date wins over earlier ID.
     exp_farther_date = _rec("EXP-A", "2026-01-13", "Acme", "100.02")
     exp_nearer_date = _rec("EXP-B", "2026-01-11", "Acme", "100.02")
     r2 = reconcile([inv], [exp_farther_date, exp_nearer_date], tolerance="0.05", window_days=3)
     assert r2.matched[0].expense_id == "EXP-B"
     assert r2.matched[0].date_delta_days == 1
 
-    # 3. Equal Δamount and Δdate -> lexicographically smallest id wins, regardless of input order.
+    # 3. Equal delta_amount and delta_date -> lexicographically smallest id wins, regardless of input order.
     inv_a = _rec("INV-01", "2026-01-10", "Acme", "100.00")
     inv_b = _rec("INV-02", "2026-01-10", "Acme", "100.00")
     exp_x = _rec("EXP-01", "2026-01-10", "Acme", "100.00")
